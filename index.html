@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AeroSuite - Motion-Controlled Games Hub</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Background Decorative Gradients -->
+      <div class="bg-glow bg-glow-1"></div>
+      <div class="bg-glow bg-glow-2"></div>
+
+      <!-- ==================== SCREEN 1: MAIN MENU ==================== -->
+      <div id="screen-menu" class="screen container">
+        <header class="menu-header">
+          <div class="logo">
+            <span class="logo-icon">✨</span>
+            <h1>Aero<span class="gradient-text">Suite</span></h1>
+          </div>
+          <p class="subtitle">Platform Game Masa Depan Dikontrol Menggunakan Gestur Gerakan Tangan Anda</p>
+        </header>
+
+        <main class="menu-grid">
+          <!-- Game Card 1: AeroPuzzle (Active) -->
+          <div class="game-card active glass-panel">
+            <div class="game-badge">Tersedia</div>
+            <div class="game-card-content">
+              <span class="game-icon">🧩</span>
+              <h2>AeroPuzzle</h2>
+              <p>Ambil foto dengan webcam Anda, acak potongan gambarnya, dan susun kembali hanya dengan menggerakkan tangan di udara!</p>
+              <button id="btn-select-puzzle" class="btn btn-primary">Mainkan Sekarang</button>
+            </div>
+          </div>
+
+          <!-- Game Card 2: AeroTarget (Active) -->
+          <div class="game-card active glass-panel" id="card-target">
+            <div class="game-badge">Tersedia</div>
+            <div class="game-card-content">
+              <span class="game-icon">🎯</span>
+              <h2>AeroTarget</h2>
+              <p>Tembak target terbang yang muncul di layar dengan mengarahkan jari telunjuk Anda layaknya pistol laser virtual.</p>
+              <button id="btn-select-target" class="btn btn-primary">Mainkan Sekarang</button>
+            </div>
+          </div>
+
+          <!-- Game Card 3: AeroRacer (Active) -->
+          <div class="game-card active glass-panel" id="card-racer">
+            <div class="game-badge">Tersedia</div>
+            <div class="game-card-content">
+              <span class="game-icon">🚗</span>
+              <h2>AeroRacer</h2>
+              <p>Kendalikan laju mobil balap futuristik dengan memutar tangan Anda ke kiri dan kanan seperti memegang kemudi mobil.</p>
+              <button id="btn-select-racer" class="btn btn-primary">Mainkan Sekarang</button>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- ==================== SCREEN 2: GAME SETUP ==================== -->
+      <div id="screen-setup" class="screen container screen-hidden">
+        <header class="header">
+          <div class="logo">
+            <span class="logo-icon">🧩</span>
+            <h1>Aero<span class="gradient-text">Puzzle Setup</span></h1>
+          </div>
+          <button id="btn-back-menu" class="btn btn-secondary btn-sm"> kembali ke Menu</button>
+        </header>
+
+        <div class="setup-container glass-panel">
+          <h2>Konfigurasi Permainan</h2>
+          <p class="description">Pilih mode bermain dan tingkat kesulitan puzzle Anda sebelum mengaktifkan kamera.</p>
+
+          <div class="setup-form">
+            <!-- Game Mode Selector -->
+            <div class="setup-group">
+              <label>Pilih Mode Bermain</label>
+              <div class="mode-options">
+                <button type="button" class="mode-btn active" data-mode="single">
+                  <span class="mode-icon">👤</span>
+                  <span class="mode-label">1 Player</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="versus">
+                  <span class="mode-icon">👥</span>
+                  <span class="mode-label">2 Players (Versus)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Player Names (Versus Only) -->
+            <div id="player-names-group" class="setup-group hidden-element">
+              <label>Nama Pemain</label>
+              <div class="inputs-row">
+                <div class="input-wrapper">
+                  <span class="input-icon">P1</span>
+                  <input type="text" id="player1-name" placeholder="Pemain 1" value="Pemain 1">
+                </div>
+                <div class="input-wrapper">
+                  <span class="input-icon">P2</span>
+                  <input type="text" id="player2-name" placeholder="Pemain 2" value="Pemain 2">
+                </div>
+              </div>
+            </div>
+
+            <!-- Grid Size Select -->
+            <div id="setup-grid-group" class="setup-group">
+              <label for="setup-grid-size">Ukuran Grid Puzzle</label>
+              <div class="select-wrapper">
+                <select id="setup-grid-size" class="custom-select">
+                  <option value="3">3 x 3 (Mudah)</option>
+                  <option value="4">4 x 4 (Sedang)</option>
+                  <option value="5">5 x 5 (Sulit)</option>
+                </select>
+              </div>
+            </div>
+
+            <button id="btn-start-game" class="btn btn-primary btn-lg w-full">
+              <span class="btn-icon">🚀</span>
+              <span class="btn-text">Aktifkan Kamera & AI</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SCREEN 3: INTERACTION HUB (GAMEPLAY) ==================== -->
+      <div id="screen-game" class="screen container screen-hidden">
+        <!-- Header Section -->
+        <header class="header">
+          <div class="logo">
+            <button id="btn-exit-game" class="btn-icon-only">🏠</button>
+            <h1>Aero<span class="gradient-text">Puzzle</span></h1>
+          </div>
+
+          <!-- Timer Display (Large and Glowing) -->
+          <div class="timer-panel glass-panel">
+            <span class="timer-icon">⏳</span>
+            <span id="game-timer">00:00.0</span>
+          </div>
+
+          <div class="status-panel">
+            <div id="camera-status" class="status-badge status-loading">
+              <span class="indicator"></span>
+              <span class="text">Kamera...</span>
+            </div>
+            <div id="tracking-status" class="status-badge status-loading">
+              <span class="indicator"></span>
+              <span class="text">AI...</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+          <!-- Left side: Interactive Canvas Area -->
+          <div class="canvas-container glass-panel">
+            <!-- Hidden elements needed for processing -->
+            <video id="webcam" autoplay playsinline></video>
+            
+            <!-- Game Canvas -->
+            <canvas id="game-canvas"></canvas>
+
+            <!-- Overlay for Turn Transition (2 Player) -->
+            <div id="transition-overlay" class="overlay-hidden">
+              <div class="transition-content glass-panel">
+                <span class="transition-icon">🔄</span>
+                <h2 id="transition-title">Giliran Pemain 2</h2>
+                <p id="transition-desc">Pemain 1 telah selesai! Sekarang giliran Pemain 2 untuk bersiap di depan kamera.</p>
+                <button id="btn-start-next-turn" class="btn btn-primary">Mulai Giliran</button>
+              </div>
+            </div>
+
+            <!-- Overlay for Capture / Countdown -->
+            <div id="countdown-overlay" class="overlay-hidden">
+              <div class="countdown-number">3</div>
+            </div>
+
+            <!-- Overlay for Win / Leaderboard Results -->
+            <div id="victory-overlay" class="overlay-hidden">
+              <div class="victory-content glass-panel">
+                <span class="victory-emoji">🏆</span>
+                <h2 id="victory-title">Luar Biasa!</h2>
+                <p id="victory-desc">Anda berhasil menyelesaikan puzzle!</p>
+                
+                <!-- Leaderboard Section (Multiplayer only) -->
+                <div id="leaderboard-box" class="leaderboard-box hidden-element">
+                  <h3>Hasil Pertandingan</h3>
+                  <div class="leaderboard-rows">
+                    <div class="leader-row" id="leader-row-p1">
+                      <span class="player-rank">1st</span>
+                      <span class="player-name">Pemain 1</span>
+                      <span class="player-time">00:00.0</span>
+                    </div>
+                    <div class="leader-row" id="leader-row-p2">
+                      <span class="player-rank">2nd</span>
+                      <span class="player-name">Pemain 2</span>
+                      <span class="player-time">00:00.0</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="result-actions">
+                  <button id="btn-restart-overlay" class="btn btn-primary">Main Lagi</button>
+                  <button id="btn-home-overlay" class="btn btn-secondary">Menu Utama</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Sidebar Controls -->
+          <aside class="sidebar glass-panel">
+            <!-- Active Player Card -->
+            <div class="active-player-card">
+              <div class="player-tag">Sedang Bermain</div>
+              <h2 id="current-player-display">Pemain 1</h2>
+            </div>
+
+            <!-- Step Guide -->
+            <div class="steps-guide">
+              <div class="step-item active" id="step-1">
+                <div class="step-num">1</div>
+                <div class="step-text">Posisikan diri Anda, AI melacak gerakan tangan Anda</div>
+              </div>
+              <div class="step-item" id="step-2">
+                <div class="step-num">2</div>
+                <div class="step-text">Klik **Ambil Foto** (bisa menggunakan tombol atau gestur di layar)</div>
+              </div>
+              <div class="step-item" id="step-3">
+                <div class="step-num">3</div>
+                <div class="step-text">Jepit (*pinch*) potongan gambar dan susun secepat mungkin!</div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-group">
+              <button id="btn-capture" class="btn btn-primary" disabled>
+                <span class="btn-icon">📸</span>
+                <span class="btn-text">Ambil Foto</span>
+              </button>
+              <button id="btn-restart" class="btn btn-secondary" disabled>
+                <span class="btn-icon">🔄</span>
+                <span class="btn-text">Reset Puzzle</span>
+              </button>
+            </div>
+
+            <!-- Mini Gesture Tutorial -->
+            <div class="gesture-demo">
+              <h3>Kontrol Jarak Jauh Dinamis:</h3>
+              <p class="gesture-sub">Akurasi AI otomatis beradaptasi dengan jarak Anda dari kamera menggunakan rasio proporsi tangan.</p>
+              <div class="gesture-visual" style="margin-top: 10px;">
+                <div class="pinch-anim">
+                  <div class="finger thumb"></div>
+                  <div class="finger index"></div>
+                  <div class="pinch-dot"></div>
+                </div>
+                <div class="gesture-desc">
+                  <strong>Pinch-to-Drag:</strong>
+                  <span>Kunci ujung jempol dan telunjuk bersamaan untuk mencapit potongan, geser tangan untuk memindahkan kepingan.</span>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
